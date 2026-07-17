@@ -80,7 +80,7 @@ class LessonController extends Controller
         $lesson->delete();
 
         return response()->json([
-            'status'  => true,
+            '+status'  => true,
             'message' => 'Lesson berhasil dihapus.',
         ]);
     }

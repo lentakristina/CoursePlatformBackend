@@ -96,8 +96,8 @@ Route::prefix('v1')->group(function () {
             Route::post('transactions/{transactionId}/refund',      [AdminTransactionController::class, 'refund']);
 
             // Users
-            Route::get('users',                  [UserController::class, 'index']);
             Route::get('users/stats',            [UserController::class, 'stats']);
+            Route::get('users',                  [UserController::class, 'index']);
             Route::get('users/{id}',             [UserController::class, 'show']);
             Route::patch('users/{id}/block',     [UserController::class, 'block']);
             Route::patch('users/{id}/unblock',   [UserController::class, 'unblock']);
