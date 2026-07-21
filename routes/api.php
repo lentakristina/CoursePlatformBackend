@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\Admin\UserController;
 use App\Http\Controllers\Api\Admin\VoucherController;
 use App\Http\Controllers\Api\Admin\AnalyticsController;
 use App\Http\Controllers\Api\Student\ProfileController;
+use App\Http\Controllers\Api\Student\CartController;
 
 
 Route::prefix('v1')->group(function () {
@@ -71,6 +72,13 @@ Route::prefix('v1')->group(function () {
             Route::get('transactions/{transactionId}',  [StudentTransactionController::class, 'show']);
             Route::post('transactions/checkout',        [StudentTransactionController::class, 'checkout']);
             Route::post('transactions/check-voucher',   [StudentTransactionController::class, 'checkVoucher']);
+
+            Route::prefix('cart')->group(function () {
+                Route::get('/',       [CartController::class, 'index']);
+                Route::post('/',      [CartController::class, 'store']);
+                Route::delete('{id}', [CartController::class, 'destroy']);
+                Route::delete('/',    [CartController::class, 'clear']);
+            });
         });
 
         // ── Admin only ─────────────────────────────────────────
